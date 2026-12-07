@@ -3,8 +3,8 @@ import type { Post } from '../common/post';
 
 // X serves two clients. The old one (React Native Web, `#react-root`) labels
 // everything with data-testid. The one rolled out in November 2026 has no test
-// ids at all: a timeline is `[id^="urt:"] > ul` of absolutely positioned,
-// virtualised `li` rows, each post an `article` inside a `[role="link"]`
+// ids at all: a timeline is a `ul` of absolutely positioned, virtualised
+// `li[data-index]` rows (the `urt:` id its wrapper carried went in December), each post an `article` inside a `[role="link"]`
 // wrapper that carries the permalink in `data-href`, the author in
 // `[data-post-avatar]`, the text in `div[dir="auto"]`, media behind
 // `[data-engagement-action="media"]`, and a quoted post in an
@@ -14,10 +14,10 @@ import type { Post } from '../common/post';
 
 /** A quoted post's frame. Nothing inside it belongs to the post around it. */
 const frameSelector = '[data-slot="embedded-tweet-frame"]';
-const modernArticle = `[id^="urt:"] > ul > li article:not(${frameSelector} article)`;
+const modernArticle = `ul > li[data-index] article:not(${frameSelector} article)`;
 export const articleSelector = `article[data-testid="tweet"], ${modernArticle}`;
 /** The timeline row a post sits in. X recycles and swaps these. */
-export const cellSelector = '[data-testid="cellInnerDiv"], [id^="urt:"] > ul > li';
+export const cellSelector = '[data-testid="cellInnerDiv"], ul > li[data-index]';
 const authorSelector = '[data-testid="User-Name"]';
 const handlePattern = /^\/([A-Za-z0-9_]{1,15})$/;
 const statusPattern = /\/status\/(\d+)(?:\/|$)/;
